@@ -1,0 +1,24 @@
+{
+  "file_id": "9d1e7d39-b1d0-498e-8703-15457f963e3d",
+  "original_filename": "Settlements_2020_MHW.shp",
+  "safe_filename": "9d1e7d39-b1d0-498e-8703-15457f963e3d_Settlements_2020_MHW.shp",
+  "category": "general",
+  "description": "Settlement boundaries 2020 - populated areas",
+  "tags": [
+    "settlements",
+    "population",
+    "boundaries",
+    "urban",
+    "residential",
+    "2020"
+  ],
+  "file_size": 3423356,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.463164",
+  "file_path": "..\\data\\GIS Data Upload\\general\\9d1e7d39-b1d0-498e-8703-15457f963e3d_Settlements_2020_MHW.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

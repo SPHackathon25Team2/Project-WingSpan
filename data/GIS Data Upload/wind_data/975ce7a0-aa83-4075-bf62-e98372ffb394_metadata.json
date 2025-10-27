@@ -1,0 +1,24 @@
+{
+  "file_id": "975ce7a0-aa83-4075-bf62-e98372ffb394",
+  "original_filename": "OPERATIONALTURBINESNATS.shp",
+  "safe_filename": "975ce7a0-aa83-4075-bf62-e98372ffb394_OPERATIONALTURBINESNATS.shp",
+  "category": "wind_data",
+  "description": "Existing operational wind turbines - NATS aviation data",
+  "tags": [
+    "turbines",
+    "operational",
+    "wind farm",
+    "aviation",
+    "NATS",
+    "existing"
+  ],
+  "file_size": 21212,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.300882",
+  "file_path": "..\\data\\GIS Data Upload\\wind_data\\975ce7a0-aa83-4075-bf62-e98372ffb394_OPERATIONALTURBINESNATS.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

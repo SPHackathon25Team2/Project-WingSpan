@@ -1,0 +1,1 @@
+export { ScotlandMap } from './ScotlandMap';

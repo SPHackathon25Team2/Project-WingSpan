@@ -1,0 +1,23 @@
+{
+  "file_id": "9dae2d40-68a0-472d-9592-9af9b3d3341a",
+  "original_filename": "NNR.shp",
+  "safe_filename": "9dae2d40-68a0-472d-9592-9af9b3d3341a_NNR.shp",
+  "category": "environmental",
+  "description": "National Nature Reserves - strictly protected natural areas",
+  "tags": [
+    "nature reserve",
+    "protected",
+    "wildlife",
+    "biodiversity",
+    "conservation"
+  ],
+  "file_size": 1230120,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.283896",
+  "file_path": "..\\data\\GIS Data Upload\\environmental\\9dae2d40-68a0-472d-9592-9af9b3d3341a_NNR.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

@@ -1,0 +1,24 @@
+{
+  "file_id": "8e47c1eb-d83d-46f1-8bae-90dee590a069",
+  "original_filename": "WATERBODIES.shp",
+  "safe_filename": "8e47c1eb-d83d-46f1-8bae-90dee590a069_WATERBODIES.shp",
+  "category": "general",
+  "description": "Water bodies including rivers, lakes, and coastal areas",
+  "tags": [
+    "water",
+    "rivers",
+    "lakes",
+    "coastal",
+    "hydrology",
+    "environmental"
+  ],
+  "file_size": 43685112,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.581299",
+  "file_path": "..\\data\\GIS Data Upload\\general\\8e47c1eb-d83d-46f1-8bae-90dee590a069_WATERBODIES.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

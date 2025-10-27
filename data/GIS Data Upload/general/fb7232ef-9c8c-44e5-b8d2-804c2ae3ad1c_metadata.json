@@ -1,0 +1,23 @@
+{
+  "file_id": "fb7232ef-9c8c-44e5-b8d2-804c2ae3ad1c",
+  "original_filename": "RAILWAY.shp",
+  "safe_filename": "fb7232ef-9c8c-44e5-b8d2-804c2ae3ad1c_RAILWAY.shp",
+  "category": "general",
+  "description": "Railway lines and rail infrastructure",
+  "tags": [
+    "railway",
+    "rail",
+    "transport",
+    "infrastructure",
+    "logistics"
+  ],
+  "file_size": 321476,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.311722",
+  "file_path": "..\\data\\GIS Data Upload\\general\\fb7232ef-9c8c-44e5-b8d2-804c2ae3ad1c_RAILWAY.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

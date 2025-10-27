@@ -1,0 +1,26 @@
+/* Fix for Leaflet in React */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+.leaflet-control-layers {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-control-layers-expanded {
+  padding: 8px 12px;
+}
+
+.leaflet-popup-content {
+  margin: 8px 12px;
+  line-height: 1.4;
+}
+
+.leaflet-popup-content h4 {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}

@@ -1,0 +1,23 @@
+{
+  "file_id": "3a3c11bb-d1f1-477a-be84-10cc33e3f962",
+  "original_filename": "ANCIENTWOODLAND.shp",
+  "safe_filename": "3a3c11bb-d1f1-477a-be84-10cc33e3f962_ANCIENTWOODLAND.shp",
+  "category": "environmental",
+  "description": "Ancient woodland areas - protected environmental zones",
+  "tags": [
+    "ancient",
+    "woodland",
+    "protected",
+    "environmental",
+    "heritage"
+  ],
+  "file_size": 13593240,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.241079",
+  "file_path": "..\\data\\GIS Data Upload\\environmental\\3a3c11bb-d1f1-477a-be84-10cc33e3f962_ANCIENTWOODLAND.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

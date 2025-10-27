@@ -1,0 +1,25 @@
+{
+  "file_id": "5f4f08f4-6c6c-4bda-adc8-e9739df6c77a",
+  "original_filename": "SSSI.shp",
+  "safe_filename": "5f4f08f4-6c6c-4bda-adc8-e9739df6c77a_SSSI.shp",
+  "category": "environmental",
+  "description": "Sites of Special Scientific Interest - protected for flora, fauna, or geology",
+  "tags": [
+    "SSSI",
+    "scientific",
+    "protected",
+    "wildlife",
+    "geology",
+    "flora",
+    "fauna"
+  ],
+  "file_size": 20907300,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.496383",
+  "file_path": "..\\data\\GIS Data Upload\\environmental\\5f4f08f4-6c6c-4bda-adc8-e9739df6c77a_SSSI.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

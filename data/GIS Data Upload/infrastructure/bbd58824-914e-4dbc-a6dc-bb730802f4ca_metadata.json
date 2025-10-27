@@ -1,0 +1,23 @@
+{
+  "file_id": "bbd58824-914e-4dbc-a6dc-bb730802f4ca",
+  "original_filename": "ROAD.shp",
+  "safe_filename": "bbd58824-914e-4dbc-a6dc-bb730802f4ca_ROAD.shp",
+  "category": "infrastructure",
+  "description": "Road network and transportation infrastructure",
+  "tags": [
+    "roads",
+    "transport",
+    "access",
+    "infrastructure",
+    "logistics"
+  ],
+  "file_size": 7901124,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.328872",
+  "file_path": "..\\data\\GIS Data Upload\\infrastructure\\bbd58824-914e-4dbc-a6dc-bb730802f4ca_ROAD.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

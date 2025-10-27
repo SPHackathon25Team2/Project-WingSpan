@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "id": "user_001",
+      "username": "john_analyst",
+      "password": "password123",
+      "role": "analyst",
+      "projects": []
+    },
+    {
+      "id": "user_002", 
+      "username": "sarah_engineer",
+      "password": "password123",
+      "role": "engineer",
+      "projects": []
+    },
+    {
+      "id": "user_003",
+      "username": "mike_manager", 
+      "password": "password123",
+      "role": "manager",
+      "projects": []
+    }
+  ]
+}

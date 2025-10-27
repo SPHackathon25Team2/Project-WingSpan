@@ -1,0 +1,23 @@
+{
+  "file_id": "c3cc9e71-8050-424a-8a80-40b9a1369d4b",
+  "original_filename": "WINDFARMPROPOSALS.shp",
+  "safe_filename": "c3cc9e71-8050-424a-8a80-40b9a1369d4b_WINDFARMPROPOSALS.shp",
+  "category": "wind_data",
+  "description": "Proposed wind farm developments and applications",
+  "tags": [
+    "wind farm",
+    "proposals",
+    "planning",
+    "development",
+    "applications"
+  ],
+  "file_size": 362168,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.606306",
+  "file_path": "..\\data\\GIS Data Upload\\wind_data\\c3cc9e71-8050-424a-8a80-40b9a1369d4b_WINDFARMPROPOSALS.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}

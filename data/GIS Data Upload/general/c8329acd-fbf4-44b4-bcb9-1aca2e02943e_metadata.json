@@ -1,0 +1,23 @@
+{
+  "file_id": "c8329acd-fbf4-44b4-bcb9-1aca2e02943e",
+  "original_filename": "NSA.shp",
+  "safe_filename": "c8329acd-fbf4-44b4-bcb9-1aca2e02943e_NSA.shp",
+  "category": "general",
+  "description": "National Scenic Areas - landscapes of national significance",
+  "tags": [
+    "scenic area",
+    "landscape",
+    "protected",
+    "visual",
+    "heritage"
+  ],
+  "file_size": 174404,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "2d27b7ff-a2cc-4cd9-b88f-7698e99616ad",
+  "uploaded_at": "2025-10-26T23:50:28.294005",
+  "file_path": "..\\data\\GIS Data Upload\\general\\c8329acd-fbf4-44b4-bcb9-1aca2e02943e_NSA.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false
+}
