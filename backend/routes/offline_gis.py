@@ -1,14 +1,18 @@
 from flask import Blueprint, jsonify, request
 from services.offline_gis_service import offline_gis_service
+from routes.auth import token_required
 import traceback
 
 offline_gis_bp = Blueprint('offline_gis', __name__, url_prefix='/api/offline-gis')
 
 @offline_gis_bp.route('/layers', methods=['GET'])
+@token_required
 def get_all_layers():
-    """Get all available offline GIS layers"""
+    """Get all available GIS layers from uploaded files"""
     try:
-        layers = offline_gis_service.get_all_layers()
+        user_id = request.current_user['id']
+        # For MVP, get all layers regardless of user (can be filtered later)
+        layers = offline_gis_service.get_all_layers(user_id=None)
         return jsonify({
             'success': True,
             'layers': layers,
@@ -23,10 +27,13 @@ def get_all_layers():
         }), 500
 
 @offline_gis_bp.route('/layer/<layer_id>/geojson', methods=['GET'])
+@token_required
 def get_layer_geojson(layer_id):
     """Get GeoJSON data for a specific layer"""
     try:
-        geojson = offline_gis_service.get_layer_geojson(layer_id)
+        user_id = request.current_user['id']
+        # For MVP, allow access to all layers
+        geojson = offline_gis_service.get_layer_geojson(layer_id, user_id=None)
         if geojson is None:
             return jsonify({
                 'success': False,
@@ -47,10 +54,13 @@ def get_layer_geojson(layer_id):
         }), 500
 
 @offline_gis_bp.route('/categories', methods=['GET'])
+@token_required
 def get_categories_summary():
     """Get summary of all categories and their layers"""
     try:
-        summary = offline_gis_service.get_categories_summary()
+        user_id = request.current_user['id']
+        # For MVP, get all categories regardless of user
+        summary = offline_gis_service.get_categories_summary(user_id=None)
         return jsonify({
             'success': True,
             'categories': summary

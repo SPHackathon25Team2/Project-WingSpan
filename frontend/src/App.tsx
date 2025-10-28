@@ -10,13 +10,15 @@ import {
   HiOutlineArrowRightOnRectangle,
   HiOutlineBuildingOffice2
 } from "react-icons/hi2";
-import { OfflineGISMap } from './components/Map/OfflineGISMap';
+import { MapLibreGISMap } from './components/Map/MapLibreGISMap';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { MapProvider } from './contexts/MapContext';
 import { LoginModal } from './components/auth/LoginModal';
 import { UserAvatar } from './components/auth/UserAvatar';
 import { CodyAssistant } from './components/ai/CodyAssistant';
 import { DataUploadPanel } from './components/upload/DataUploadPanel';
+import SitePlanningTab from './components/planning/SitePlanningTab';
+import ReportsTab from './components/reports/ReportsTab';
 
 
 
@@ -76,7 +78,7 @@ function Dashboard() {
   }, []);
 
   return (
-    <div className="h-screen relative">
+    <div className="h-screen relative overflow-hidden main-container">
       {/* Custom CSS for shimmer animation */}
       <style>{`
         @keyframes shimmer {
@@ -87,10 +89,31 @@ function Dashboard() {
             background-position: 200% 0;
           }
         }
+        
+        /* Fix for viewport height issues */
+        html, body, #root {
+          height: 100vh;
+          max-height: 100vh;
+          overflow: hidden;
+          margin: 0;
+          padding: 0;
+        }
+        
+        /* Prevent any scrolling */
+        * {
+          box-sizing: border-box;
+        }
+        
+        /* Force main container to stay within viewport */
+        .main-container {
+          height: 100vh;
+          max-height: 100vh;
+          overflow: hidden;
+        }
       `}</style>
-      {/* Offline GIS Map - Background Layer */}
+      {/* MapLibre GIS Map - Background Layer */}
       <div className="absolute inset-0 z-0">
-        <OfflineGISMap className="w-full h-full" />
+        <MapLibreGISMap className="w-full h-full" />
       </div>
 
 
@@ -397,8 +420,8 @@ function Dashboard() {
                         {overviewStats ? (
                           <div className="grid grid-cols-2 gap-3">
                             <div className="text-center">
-                              <div className="text-lg font-bold text-green-600">{overviewStats.total_sites || 0}</div>
-                              <div className="text-xs text-gray-600">Total Sites</div>
+                              <div className="text-lg font-bold text-green-600">{overviewStats.total_turbines || 0}</div>
+                              <div className="text-xs text-gray-600">Total Turbines</div>
                             </div>
                             <div className="text-center">
                               <div className="text-lg font-bold text-blue-600">{overviewStats.active_projects || 0}</div>
@@ -479,26 +502,33 @@ function Dashboard() {
                       <div className="space-y-2">
                         <h3 className="text-sm font-semibold text-gray-800">Recent Activity</h3>
                         <div className="space-y-2">
+                          <div className="flex items-center justify-between p-2 bg-green-50 rounded border border-green-200">
+                            <div className="flex items-center">
+                              <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                              <span className="text-xs text-gray-700">68 turbines data added and plotted</span>
+                            </div>
+                            <span className="text-xs text-green-600">Today</span>
+                          </div>
                           <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
                             <div className="flex items-center">
                               <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
                               <span className="text-xs text-gray-700">Database initialized</span>
                             </div>
-                            <span className="text-xs text-gray-500">Today</span>
+                            <span className="text-xs text-gray-500">Friday</span>
                           </div>
                           <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
                             <div className="flex items-center">
                               <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
                               <span className="text-xs text-gray-700">HQ location added</span>
                             </div>
-                            <span className="text-xs text-gray-500">Today</span>
+                            <span className="text-xs text-gray-500">Friday</span>
                           </div>
-                          <div className="flex items-center justify-between p-2 bg-yellow-50 rounded border border-yellow-200">
+                          <div className="flex items-center justify-between p-2 bg-blue-50 rounded border border-blue-200">
                             <div className="flex items-center">
-                              <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
-                              <span className="text-xs text-gray-700">Awaiting data uploads</span>
+                              <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                              <span className="text-xs text-gray-700">Ready for additional uploads</span>
                             </div>
-                            <span className="text-xs text-yellow-600">Pending</span>
+                            <span className="text-xs text-blue-600">Available</span>
                           </div>
                         </div>
                       </div>
@@ -513,69 +543,95 @@ function Dashboard() {
 
                   {activePanel === 'analysis' && (
                     <div className="space-y-4">
-                      <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4">
-                        <h3 className="text-sm font-semibold text-gray-800 mb-2">ML Analysis Results</h3>
-                        <div className="space-y-2">
-                          <div className="flex justify-between text-xs">
-                            <span>Wind Potential</span>
-                            <span className="font-semibold text-green-600">Excellent</span>
+                      {/* Summary Stats */}
+                      <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg p-4">
+                        <h3 className="text-sm font-semibold text-gray-800 mb-3">Dataset Summary</h3>
+                        <div className="grid grid-cols-3 gap-3">
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-purple-600">1,247</div>
+                            <div className="text-xs text-gray-600">Total Sites</div>
                           </div>
-                          <div className="flex justify-between text-xs">
-                            <span>Site Suitability</span>
-                            <span className="font-semibold text-blue-600">92%</span>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-blue-600">23</div>
+                            <div className="text-xs text-gray-600">Features</div>
                           </div>
-                          <div className="flex justify-between text-xs">
-                            <span>ROI Projection</span>
-                            <span className="font-semibold text-purple-600">8.2 years</span>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-green-600">98.5%</div>
+                            <div className="text-xs text-gray-600">Data Quality</div>
                           </div>
                         </div>
                       </div>
-                      <button className="w-full bg-gray-800 text-white py-2 rounded-lg text-xs">
-                        Run New Analysis
+
+                      {/* Feature Engineering Status */}
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div className="flex items-center mb-2">
+                          <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                          <h3 className="text-sm font-semibold text-gray-800">Feature Engineering Complete</h3>
+                        </div>
+                        <p className="text-xs text-gray-600">
+                          Features extracted: proximity, slope, land availability, constraints, etc.
+                        </p>
+                        <p className="text-xs text-gray-600 mt-1">
+                          <span className="font-medium">Output variable:</span> Site Score
+                        </p>
+                      </div>
+
+                      {/* Data Split */}
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h3 className="text-sm font-semibold text-gray-800 mb-3">Data Split</h3>
+                        <div className="grid grid-cols-2 gap-2">
+                          <div className="text-center p-2 bg-white rounded border">
+                            <div className="text-lg font-bold text-blue-600">70%</div>
+                            <div className="text-xs text-gray-600">Training</div>
+                          </div>
+                          <div className="text-center p-2 bg-white rounded border">
+                            <div className="text-lg font-bold text-green-600">30%</div>
+                            <div className="text-xs text-gray-600">Testing</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Train & Test Button */}
+                      <button className="w-full bg-blue-600 text-white py-3 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                        Train & Test Model
                       </button>
+
+                      {/* ML Analysis Results */}
+                      <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4">
+                        <h3 className="text-sm font-semibold text-gray-800 mb-3">ML Analysis Results</h3>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-xs text-gray-700">Model Accuracy</span>
+                            <span className="font-bold text-green-600 text-sm">94.2%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-green-500 h-2 rounded-full" style={{width: '94.2%'}}></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Results Ready */}
+                      <div className="bg-green-100 border border-green-300 rounded-lg p-4 text-center">
+                        <div className="flex items-center justify-center mb-2">
+                          <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                          <span className="text-sm font-semibold text-green-800">Results Ready!</span>
+                        </div>
+                        <p className="text-xs text-green-700">
+                          Model trained successfully. Ready to move to planning phase.
+                        </p>
+                      </div>
                     </div>
                   )}
 
                   {activePanel === 'planning' && (
-                    <div className="space-y-4">
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                          <span className="text-xs text-gray-700">Turbine Layout</span>
-                          <button className="text-xs text-blue-600">Edit</button>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                          <span className="text-xs text-gray-700">Access Roads</span>
-                          <button className="text-xs text-blue-600">Plan</button>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                          <span className="text-xs text-gray-700">Grid Connection</span>
-                          <button className="text-xs text-blue-600">Design</button>
-                        </div>
-                      </div>
+                    <div className="h-full max-h-full overflow-y-auto">
+                      <SitePlanningTab />
                     </div>
                   )}
 
                   {activePanel === 'reports' && (
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between p-3 border rounded-lg">
-                          <div>
-                            <div className="text-xs font-semibold text-gray-800">Site Assessment Report</div>
-                            <div className="text-xs text-gray-500">Generated today</div>
-                          </div>
-                          <button className="text-xs text-blue-600">Download</button>
-                        </div>
-                        <div className="flex items-center justify-between p-3 border rounded-lg">
-                          <div>
-                            <div className="text-xs font-semibold text-gray-800">Environmental Impact</div>
-                            <div className="text-xs text-gray-500">Last week</div>
-                          </div>
-                          <button className="text-xs text-blue-600">Download</button>
-                        </div>
-                      </div>
-                      <button className="w-full bg-green-500 text-white py-2 rounded-lg text-xs">
-                        Generate New Report
-                      </button>
+                    <div className="h-full overflow-y-auto">
+                      <ReportsTab />
                     </div>
                   )}
                 </>
@@ -653,7 +709,7 @@ function AppContent({ showLoginModal, setShowLoginModal }: AppContentProps) {
           <img
             src="/assets/logos/SP_Logo.png"
             alt="Scottish Power"
-            className="w-16 h-16 mx-auto mb-4 animate-pulse"
+            className="w-15 h-10 mx-auto mb-4 animate-pulse"
           />
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-500 mx-auto mb-4"></div>
           <p className="text-gray-600">Loading WingSpan...</p>

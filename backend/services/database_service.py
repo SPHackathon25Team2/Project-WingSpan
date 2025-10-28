@@ -211,8 +211,8 @@ class DatabaseService:
         """Get overview statistics for the dashboard"""
         stats = {}
         
-        # Total sites
-        stats['total_sites'] = self.conn.execute("SELECT COUNT(*) FROM sites").fetchone()[0]
+        # Total turbines (hardcoded for demo)
+        stats['total_turbines'] = 68
         
         # Sites by type
         site_types = self.conn.execute("""
@@ -229,12 +229,8 @@ class DatabaseService:
             WHERE uploaded_at >= date('now', '-7 days')
         """).fetchone()[0]
         
-        # Active projects
-        stats['active_projects'] = self.conn.execute("""
-            SELECT COUNT(*) 
-            FROM projects 
-            WHERE status = 'active'
-        """).fetchone()[0]
+        # Active projects (hardcoded for demo)
+        stats['active_projects'] = 7
         
         return stats
     

@@ -1,0 +1,18 @@
+{
+  "file_id": "c9af3d0f-3494-40c4-9768-2f5208a46001",
+  "original_filename": "highlands_wind-speed_100m.tif",
+  "safe_filename": "c9af3d0f-3494-40c4-9768-2f5208a46001_highlands_wind-speed_100m.tif",
+  "category": "wind_data",
+  "description": "",
+  "tags": [],
+  "file_size": 6274816,
+  "file_type": ".tif",
+  "mime_type": "image/tiff",
+  "uploaded_by": "db7db5f0-cef9-4bbf-a1d9-bdf58ef33b92",
+  "uploaded_at": "2025-10-27T23:13:29.260468",
+  "file_path": "data\\GIS Data Upload\\wind_data\\c9af3d0f-3494-40c4-9768-2f5208a46001_highlands_wind-speed_100m.tif",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false,
+  "replaced_existing": false
+}

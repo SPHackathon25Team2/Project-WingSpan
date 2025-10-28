@@ -15,7 +15,8 @@ export interface LoginCredentials {
 export interface GISLayer {
   id: string;
   name: string;
-  type: 'environmental' | 'operational' | 'grid' | 'wind';
+  type: 'vector' | 'raster';
+  category: DataCategory;
   visible: boolean;
   data: any; // GeoJSON data
   style: LayerStyle;
@@ -48,7 +49,7 @@ export interface UploadedFile {
   metadata: FileMetadata;
 }
 
-export type DataCategory = 'environmental' | 'operational' | 'public_infra' | 'grid_infra' | 'wind_resource';
+export type DataCategory = 'environmental_constraints' | 'public_infrastructure_roads' | 'public_infrastructure_railways' | 'public_infrastructure_settlements' | 'wind_infrastructure' | 'water' | 'wind' | 'general';
 
 export interface FileMetadata {
   size: number;

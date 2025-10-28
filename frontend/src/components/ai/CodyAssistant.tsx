@@ -10,13 +10,16 @@ export const CodyAssistant: React.FC<CodyAssistantProps> = ({ currentStage, prog
   const [isOpen, setIsOpen] = useState(false);
   const [isPulsing, setIsPulsing] = useState(false);
   const [suggestion, setSuggestion] = useState('');
+  const [showChat, setShowChat] = useState(false);
+  const [messages, setMessages] = useState<Array<{ text: string; sender: 'user' | 'cody' }>>([]);
+  const [inputMessage, setInputMessage] = useState('');
 
-  // Pulsate every 2 minutes
+  // Pulsate every 30 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setIsPulsing(true);
       setTimeout(() => setIsPulsing(false), 3000); // Pulse for 3 seconds
-    }, 120000); // Every 2 minutes
+    }, 30000); // Every 30 seconds
 
     // Initial pulse after 5 seconds
     const initialTimeout = setTimeout(() => {
@@ -68,7 +71,7 @@ export const CodyAssistant: React.FC<CodyAssistantProps> = ({ currentStage, prog
   return (
     <>
       {/* Cody Button - Bottom Right Corner */}
-      <div className="fixed bottom-8 right-4 z-50">
+      <div className="fixed bottom-12 right-4 z-50">
         <div className="relative">
           {/* Radio Signal Circles - Scottish Power Blue */}
           {isPulsing && (
@@ -78,26 +81,26 @@ export const CodyAssistant: React.FC<CodyAssistantProps> = ({ currentStage, prog
               <div className="absolute inset-0 w-24 h-24 -top-4 -left-4 rounded-full border-2 border-blue-300 animate-ping opacity-25" style={{ animationDelay: '1s' }}></div>
             </>
           )}
-          
+
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="relative w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group border-2 border-green-300"
           >
             {/* Caterpillar Emoji/Icon */}
             <div className="text-2xl">🐛</div>
-            
+
             {/* Notification Dot */}
             {isPulsing && (
               <div className="absolute -top-1 -right-1 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center animate-bounce">
                 <HiOutlineSparkles className="w-3 h-3 text-white" />
               </div>
             )}
-            
+
             {/* Hover Tooltip - Only show when chat is closed */}
             {!isOpen && (
               <div className="absolute bottom-full right-0 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
                 <div className="bg-gray-900 text-white text-xs rounded-lg px-3 py-2 whitespace-nowrap shadow-lg">
-                  Cody - Your AI Assistant
+                  Cody - The Caterpillar
                   <div className="absolute top-full right-4 border-4 border-transparent border-t-gray-900"></div>
                 </div>
               </div>
@@ -108,15 +111,15 @@ export const CodyAssistant: React.FC<CodyAssistantProps> = ({ currentStage, prog
 
       {/* Cody Chat Overlay */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 overflow-hidden">
+        <div className="fixed bottom-28 right-4 w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 overflow-hidden">
           {/* Header */}
           <div className="bg-gradient-to-r from-blue-500 to-blue-600 p-4 text-white">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="text-2xl">🐛</div>
                 <div>
-                  <h3 className="font-semibold text-sm">Cody Assistant</h3>
-                  <p className="text-xs opacity-90">Your Wind Farm Analysis Helper</p>
+                  <h3 className="font-semibold text-sm">Cody - The Caterpillar</h3>
+                  <p className="text-xs opacity-90">Your wind farm analysis Agentic AI buddy!</p>
                 </div>
               </div>
               <button
@@ -130,56 +133,158 @@ export const CodyAssistant: React.FC<CodyAssistantProps> = ({ currentStage, prog
 
           {/* Content */}
           <div className="p-4 space-y-4">
-            {/* Current Status */}
-            <div className="bg-gray-50 rounded-lg p-3">
-              <div className="flex items-center space-x-2 mb-2">
-                <HiOutlineChatBubbleLeftRight className="w-4 h-4 text-blue-600" />
-                <span className="text-sm font-medium text-gray-800">Current Stage</span>
-              </div>
-              <p className="text-xs text-gray-600 capitalize">{currentStage} ({progress}% complete)</p>
-            </div>
 
-            {/* AI Suggestion */}
-            <div className="space-y-2">
-              <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                <p className="text-sm text-gray-800">{suggestion}</p>
-              </div>
-            </div>
 
             {/* Quick Actions */}
-            <div className="space-y-2">
-              <p className="text-xs font-medium text-gray-600">Quick Actions:</p>
-              <div className="grid grid-cols-2 gap-2">
-                <button className="bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs py-2 px-3 rounded-lg transition-colors">
-                  View Progress
-                </button>
-                <button className="bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs py-2 px-3 rounded-lg transition-colors">
-                  Get Help
-                </button>
+            {!showChat && (
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-gray-600">Quick Actions:</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button className="bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs py-2 px-3 rounded-lg transition-colors">
+                    View Progress
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShowChat(true);
+                      setMessages([
+                        { text: suggestion, sender: 'cody' }
+                      ]);
+                    }}
+                    className="bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs py-2 px-3 rounded-lg transition-colors"
+                  >
+                    Chat with Cody
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* Progress Indicator */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs">
-                <span className="text-gray-600">Analysis Progress</span>
-                <span className="font-semibold text-blue-600">{progress}%</span>
+            {/* Chat Interface */}
+            {showChat && (
+              <div className="space-y-3 h-[280px] flex flex-col">
+                {/* Back Button */}
+                <button
+                  onClick={() => setShowChat(false)}
+                  className="text-xs text-blue-600 hover:text-blue-700 flex items-center"
+                >
+                  ← Back to Overview
+                </button>
+
+                {/* Chat Messages */}
+                <div className="bg-gray-50 rounded-lg p-3 flex-1 overflow-y-auto space-y-3">
+                  {messages.map((msg, idx) => (
+                    <div key={idx} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                      <div className={`max-w-[80%] rounded-lg px-3 py-2 ${msg.sender === 'user'
+                        ? 'bg-blue-500 text-white'
+                        : 'bg-white border border-gray-200 text-gray-800'
+                        }`}>
+                        <p className="text-xs">{msg.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Chat Input */}
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={inputMessage}
+                    onChange={(e) => setInputMessage(e.target.value)}
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter' && inputMessage.trim()) {
+                        setMessages([...messages, { text: inputMessage, sender: 'user' }]);
+                        setInputMessage('');
+                        // Simulate Cody response
+                        setTimeout(() => {
+                          setMessages(prev => [...prev, {
+                            text: "I'm here to help! What specific aspect of your wind farm analysis would you like assistance with?",
+                            sender: 'cody'
+                          }]);
+                        }, 1000);
+                      }
+                    }}
+                    placeholder="Type your message..."
+                    className="flex-1 text-xs px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <button
+                    onClick={() => {
+                      if (inputMessage.trim()) {
+                        setMessages([...messages, { text: inputMessage, sender: 'user' }]);
+                        setInputMessage('');
+                        // Simulate Cody response
+                        setTimeout(() => {
+                          setMessages(prev => [...prev, {
+                            text: "I'm here to help! What specific aspect of your wind farm analysis would you like assistance with?",
+                            sender: 'cody'
+                          }]);
+                        }, 1000);
+                      }
+                    }}
+                    className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-xs transition-colors"
+                  >
+                    Send
+                  </button>
+                </div>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div 
-                  className="bg-gradient-to-r from-blue-400 to-blue-600 h-2 rounded-full transition-all duration-500"
-                  style={{ width: `${progress}%` }}
-                ></div>
+            )}
+
+            {/* Workflow Steps - Only show when not in chat */}
+            {!showChat && (
+              <div className="space-y-2 h-full flex flex-col">
+                <p className="text-xs font-medium text-gray-600">Workflow Steps:</p>
+                <div className="space-y-1 flex-1">
+                  <div className="flex items-center justify-between py-1.5 px-2 bg-gray-50 rounded">
+                    <div className="flex items-center">
+                      <div className={`w-1.5 h-1.5 rounded-full mr-2 ${currentStage === 'overview' ? 'bg-blue-500' : progress >= 20 ? 'bg-green-500' : 'bg-gray-300'}`}></div>
+                      <span className="text-xs text-gray-700">Overview</span>
+                    </div>
+                    {progress >= 20 && <span className="text-xs text-green-600">✓</span>}
+                  </div>
+                  <div className="flex items-center justify-between py-1.5 px-2 bg-gray-50 rounded">
+                    <div className="flex items-center">
+                      <div className={`w-1.5 h-1.5 rounded-full mr-2 ${currentStage === 'upload' ? 'bg-blue-500' : progress >= 40 ? 'bg-green-500' : 'bg-gray-300'}`}></div>
+                      <span className="text-xs text-gray-700">Data Upload</span>
+                    </div>
+                    {progress >= 40 && <span className="text-xs text-green-600">✓</span>}
+                  </div>
+                  <div className="flex items-center justify-between py-1.5 px-2 bg-gray-50 rounded">
+                    <div className="flex items-center">
+                      <div className={`w-1.5 h-1.5 rounded-full mr-2 ${currentStage === 'analysis' ? 'bg-blue-500' : progress >= 60 ? 'bg-green-500' : 'bg-gray-300'}`}></div>
+                      <span className="text-xs text-gray-700">AI Analysis</span>
+                    </div>
+                    {progress >= 60 && <span className="text-xs text-green-600">✓</span>}
+                  </div>
+                  <div className="flex items-center justify-between py-1.5 px-2 bg-gray-50 rounded">
+                    <div className="flex items-center">
+                      <div className={`w-1.5 h-1.5 rounded-full mr-2 ${currentStage === 'planning' ? 'bg-blue-500' : progress >= 80 ? 'bg-green-500' : 'bg-gray-300'}`}></div>
+                      <span className="text-xs text-gray-700">Site Planning</span>
+                    </div>
+                    {progress >= 80 && <span className="text-xs text-green-600">✓</span>}
+                  </div>
+                  <div className="flex items-center justify-between py-1.5 px-2 bg-gray-50 rounded">
+                    <div className="flex items-center">
+                      <div className={`w-1.5 h-1.5 rounded-full mr-2 ${currentStage === 'reports' ? 'bg-blue-500' : progress >= 100 ? 'bg-green-500' : 'bg-gray-300'}`}></div>
+                      <span className="text-xs text-gray-700">Reports</span>
+                    </div>
+                    {progress >= 100 && <span className="text-xs text-green-600">✓</span>}
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-gray-200 mt-auto">
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-gray-600">Overall Progress</span>
+                    <span className="font-semibold text-blue-600">{progress}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div
+                      className="bg-gradient-to-r from-blue-400 to-blue-600 h-2 rounded-full transition-all duration-500"
+                      style={{ width: `${progress}%` }}
+                    ></div>
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
-          {/* Footer */}
-          <div className="bg-gray-50 px-4 py-3 border-t border-gray-100">
-            <p className="text-xs text-gray-500 text-center">
-              💡 I'll pulse every 2 minutes with helpful suggestions!
-            </p>
-          </div>
+
         </div>
       )}
     </>

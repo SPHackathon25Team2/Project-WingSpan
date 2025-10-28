@@ -1,0 +1,18 @@
+{
+  "file_id": "837b7571-4db0-47a8-b590-7396a027bee0",
+  "original_filename": "WINDFARMPROPOSALS.shp",
+  "safe_filename": "837b7571-4db0-47a8-b590-7396a027bee0_WINDFARMPROPOSALS.shp",
+  "category": "wind_data",
+  "description": "",
+  "tags": [],
+  "file_size": 362168,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "db7db5f0-cef9-4bbf-a1d9-bdf58ef33b92",
+  "uploaded_at": "2025-10-27T22:41:39.324818",
+  "file_path": "..\\data\\GIS Data Upload\\wind_data\\837b7571-4db0-47a8-b590-7396a027bee0_WINDFARMPROPOSALS.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false,
+  "replaced_existing": true
+}

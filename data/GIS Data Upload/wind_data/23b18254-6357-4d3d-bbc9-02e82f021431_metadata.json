@@ -1,0 +1,18 @@
+{
+  "file_id": "23b18254-6357-4d3d-bbc9-02e82f021431",
+  "original_filename": "OPERATIONALTURBINESNATS.dbf",
+  "safe_filename": "23b18254-6357-4d3d-bbc9-02e82f021431_OPERATIONALTURBINESNATS.dbf",
+  "category": "wind_data",
+  "description": "",
+  "tags": [],
+  "file_size": 331264,
+  "file_type": ".dbf",
+  "mime_type": null,
+  "uploaded_by": "db7db5f0-cef9-4bbf-a1d9-bdf58ef33b92",
+  "uploaded_at": "2025-10-27T22:41:40.130044",
+  "file_path": "..\\data\\GIS Data Upload\\wind_data\\23b18254-6357-4d3d-bbc9-02e82f021431_OPERATIONALTURBINESNATS.dbf",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false,
+  "replaced_existing": true
+}

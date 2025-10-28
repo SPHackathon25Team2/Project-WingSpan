@@ -1,0 +1,18 @@
+{
+  "file_id": "b0b46965-3d35-4566-a282-54ce3e5ce6d7",
+  "original_filename": "WINDFARMPROPOSALS.dbf",
+  "safe_filename": "b0b46965-3d35-4566-a282-54ce3e5ce6d7_WINDFARMPROPOSALS.dbf",
+  "category": "wind_data",
+  "description": "",
+  "tags": [],
+  "file_size": 75092,
+  "file_type": ".dbf",
+  "mime_type": null,
+  "uploaded_by": "db7db5f0-cef9-4bbf-a1d9-bdf58ef33b92",
+  "uploaded_at": "2025-10-27T23:13:28.343679",
+  "file_path": "data\\GIS Data Upload\\wind_data\\b0b46965-3d35-4566-a282-54ce3e5ce6d7_WINDFARMPROPOSALS.dbf",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false,
+  "replaced_existing": false
+}

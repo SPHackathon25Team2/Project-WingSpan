@@ -5,6 +5,9 @@ import { useMap } from '../../contexts/MapContext';
 interface UploadedFile {
   file_id: string;
   original_filename: string;
+  safe_filename?: string;
+  filename?: string;
+  name?: string;
   category: string;
   description: string;
   tags: string[];
@@ -25,7 +28,7 @@ interface UploadStatistics {
 
 export const DataUploadPanel: React.FC = () => {
   const { token } = useAuth();
-  const { plotUploadedFiles, clearAllLayers, saveMapSession, loadMapSession, gisLayers } = useMap();
+  const { plotUploadedFiles, clearAllLayers, loadMapSession } = useMap();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -84,6 +87,8 @@ export const DataUploadPanel: React.FC = () => {
       loadMapSession(); // Load saved session on mount
     }
   }, [token, fetchUploadedFiles, fetchStatistics, loadMapSession]);
+
+
 
   // Handle file selection
   const handleFileSelect = (files: FileList | null) => {
@@ -154,13 +159,12 @@ export const DataUploadPanel: React.FC = () => {
     
     try {
       console.log('🗺️ Starting to plot files:', uploadedFiles);
-      console.log('📊 Current GIS layers before plotting:', gisLayers);
       
-      // Plot all uploaded files on the map
+      // Plot all uploaded files on the map using MapContext
       await plotUploadedFiles(uploadedFiles);
       
-      console.log('✅ Plot function completed');
-      console.log('📊 Current GIS layers after plotting:', gisLayers);
+      // Also trigger the OfflineGISMap to reload its data
+      window.dispatchEvent(new CustomEvent('reloadGISData'));
       
       setSuccess(`Successfully plotted ${uploadedFiles.length} layers on the map!`);
       
@@ -227,135 +231,75 @@ export const DataUploadPanel: React.FC = () => {
     }
   };
 
-  const getCategoryIcon = (category: string) => {
-    const icons = {
-      wind_data: '🌪️',
-      environmental: '🌿',
-      infrastructure: '⚡',
-      terrain: '🏔️',
-      boundaries: '🗺️',
-      constraints: '🚫',
-      general: '📄'
-    };
-    return icons[category as keyof typeof icons] || '📄';
-  };
+
 
   const getCategoryName = (category: string) => {
     const names = {
-      wind_data: 'Wind Data',
-      environmental: 'Environmental',
-      infrastructure: 'Infrastructure',
-      terrain: 'Terrain',
-      boundaries: 'Boundaries',
-      constraints: 'Constraints',
+      environmental_constraints: 'Environmental Constraints',
+      public_infrastructure_roads: 'Roads',
+      public_infrastructure_railways: 'Railways', 
+      public_infrastructure_settlements: 'Settlements',
+      wind_infrastructure: 'Wind Infrastructure',
+      water: 'Water Bodies',
+      wind: 'Wind Resource Data',
       general: 'General'
     };
     return names[category as keyof typeof names] || 'General';
   };
 
+  const getCategoryColor = (category: string) => {
+    const colors = {
+      environmental_constraints: 'bg-red-100 text-red-800 border-red-200',
+      public_infrastructure_roads: 'bg-yellow-50 text-yellow-700 border-yellow-100',
+      public_infrastructure_railways: 'bg-purple-50 text-purple-700 border-purple-100',
+      public_infrastructure_settlements: 'bg-pink-50 text-pink-700 border-pink-100',
+      wind_infrastructure: 'bg-green-100 text-green-800 border-green-200',
+      water: 'bg-blue-100 text-blue-800 border-blue-200',
+      wind: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      general: 'bg-purple-100 text-purple-800 border-purple-200'
+    };
+    return colors[category as keyof typeof colors] || 'bg-gray-100 text-gray-800 border-gray-200';
+  };
+
   return (
     <div className="p-4 space-y-4">
-      {/* Clean Vertical Statistics */}
+      {/* Compact Statistics */}
       {statistics && (
-        <div className="bg-gradient-to-r from-blue-50 to-green-50 rounded-lg p-4 border border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">GIS Data Overview</h2>
-          
-          {/* Vertical Stats Layout */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between py-2 border-b border-gray-200">
-              <span className="text-sm text-gray-600">Total Files</span>
-              <span className="text-lg font-bold text-blue-600">{statistics.total_files}</span>
+        <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
+          <h3 className="text-sm font-medium text-gray-800 mb-2">GIS Data Overview</h3>
+          <div className="grid grid-cols-2 gap-4 text-center mb-3">
+            <div>
+              <div className="text-lg font-bold text-blue-600">{statistics.total_files}</div>
+              <div className="text-xs text-gray-500">Total Files</div>
             </div>
-            <div className="flex items-center justify-between py-2 border-b border-gray-200">
-              <span className="text-sm text-gray-600">Total Size</span>
-              <span className="text-lg font-bold text-green-600">{statistics.total_size_mb} MB</span>
+            <div>
+              <div className="text-lg font-bold text-green-600">{statistics.total_size_mb}</div>
+              <div className="text-xs text-gray-500">Total Size (MB)</div>
             </div>
-            <div className="flex items-center justify-between py-2 border-b border-gray-200">
-              <span className="text-sm text-gray-600">Categories</span>
-              <span className="text-lg font-bold text-purple-600">{Object.keys(statistics.categories).length}</span>
+            <div>
+              <div className="text-lg font-bold text-purple-600">{Object.keys(statistics.categories).length}</div>
+              <div className="text-xs text-gray-500">Categories</div>
             </div>
-            <div className="flex items-center justify-between py-2">
-              <span className="text-sm text-gray-600">Recent Uploads</span>
-              <span className="text-lg font-bold text-orange-600">{statistics.recent_uploads}</span>
+            <div>
+              <div className="text-lg font-bold text-orange-600">{statistics.recent_uploads}</div>
+              <div className="text-xs text-gray-500">Recent Uploads</div>
             </div>
           </div>
-
-          {/* Action Buttons */}
-          <div className="mt-4 pt-4 border-t border-gray-200 space-y-2">
-            <div className="flex space-x-3">
-              <button 
-                onClick={handleClearAll}
-                disabled={uploadedFiles.length === 0}
-                className="flex-1 bg-red-500 hover:bg-red-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors flex items-center justify-center"
-              >
-                Clear All
-              </button>
-              <button 
-                onClick={() => {
-                  // Trigger map reload by dispatching a custom event
-                  window.dispatchEvent(new CustomEvent('reloadGISData'));
-                  setSuccess('GIS data reload triggered!');
-                }}
-                disabled={uploadedFiles.length === 0}
-                className="flex-1 bg-green-500 hover:bg-green-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors flex items-center justify-center"
-              >
-                🗺️ Plot on Map ({uploadedFiles.length})
-              </button>
-            </div>
+          <div className="flex space-x-2">
             <button 
-              onClick={() => saveMapSession(gisLayers)}
-              disabled={gisLayers.length === 0}
-              className="w-full bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors"
+              onClick={handleClearAll}
+              disabled={uploadedFiles.length === 0}
+              className="flex-1 bg-red-500 hover:bg-red-600 disabled:bg-gray-300 text-white py-1.5 px-3 rounded text-xs font-medium"
             >
-              Save Session ({gisLayers.length} layers)
+              Clear
             </button>
-            <div className="flex space-x-2">
-              <button 
-                onClick={async () => {
-                  console.log('🧪 Testing GIS API directly...');
-                  const token = localStorage.getItem('token');
-                  if (uploadedFiles.length > 0) {
-                    const firstFile = uploadedFiles[0];
-                    console.log('Testing with file:', firstFile);
-                    try {
-                      const response = await fetch(`http://localhost:5000/api/gis/vector/${firstFile.file_id}`, {
-                        headers: { 'Authorization': `Bearer ${token}` }
-                      });
-                      const data = await response.json();
-                      console.log('✅ GIS API Response:', data);
-                      console.log('📊 Features count:', data.features?.length || 0);
-                    } catch (error) {
-                      console.error('❌ GIS API Error:', error);
-                    }
-                  }
-                }}
-                disabled={uploadedFiles.length === 0}
-                className="flex-1 bg-purple-500 hover:bg-purple-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors"
-              >
-                🧪 Test API
-              </button>
-              <button 
-                onClick={async () => {
-                  console.log('🎯 Plotting only working layers...');
-                  // Only plot known working files (shapefiles that loaded successfully)
-                  const workingFiles = uploadedFiles.filter(file => 
-                    file.original_filename.includes('WINDFARMPROPOSALS') || 
-                    file.original_filename.includes('SSSI')
-                  );
-                  console.log('Working files to plot:', workingFiles);
-                  if (workingFiles.length > 0) {
-                    await plotUploadedFiles(workingFiles);
-                    setSuccess(`Plotted ${workingFiles.length} working layers!`);
-                  } else {
-                    setError('No working layers found');
-                  }
-                }}
-                disabled={uploadedFiles.length === 0}
-                className="flex-1 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors"
-              >
-                🎯 Plot Working
-              </button>
-            </div>
+            <button 
+              onClick={handlePlotAll}
+              disabled={uploadedFiles.length === 0}
+              className="flex-1 bg-green-500 hover:bg-green-600 disabled:bg-gray-300 text-white py-1.5 px-3 rounded text-xs font-medium"
+            >
+              Plot ({statistics?.total_files || uploadedFiles.length})
+            </button>
           </div>
         </div>
       )}
@@ -392,7 +336,7 @@ export const DataUploadPanel: React.FC = () => {
                   : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
               }`}
             >
-              Plot
+              Prep
             </button>
           </nav>
         </div>
@@ -401,10 +345,23 @@ export const DataUploadPanel: React.FC = () => {
         <div className="p-4">
           {activeTab === 'scan' && (
             <div className="space-y-4">
-              <h3 className="text-md font-semibold text-gray-800">Scan Existing Data</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Upload and scan your GIS data files for analysis and visualization.
-              </p>
+              <h3 className="text-md font-semibold text-gray-800">Scan Data</h3>
+              
+              {/* Scan Existing Files Button */}
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 className="text-sm font-medium text-blue-800 mb-3">Scan Existing Files</h4>
+                <button 
+                  onClick={() => {
+                    setSuccess('Refreshing file list...');
+                    fetchUploadedFiles();
+                    fetchStatistics();
+                  }}
+                  disabled={uploadedFiles.length === 0}
+                  className="bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 text-white px-4 py-2 rounded text-sm font-medium"
+                >
+                  Refresh Files ({statistics?.total_files || uploadedFiles.length})
+                </button>
+              </div>
 
               {/* Upload Area moved here */}
               <div className="space-y-4">
@@ -431,6 +388,9 @@ export const DataUploadPanel: React.FC = () => {
                   </p>
                   <p className="text-xs text-gray-500">
                     .shp, .geojson, .kml, .csv, .tif supported
+                  </p>
+                  <p className="text-xs text-gray-400 mt-1">
+                    Files with same names will be replaced
                   </p>
                   
                   <input
@@ -526,9 +486,9 @@ export const DataUploadPanel: React.FC = () => {
 
           {activeTab === 'cleanse' && (
             <div className="space-y-4">
-              <h3 className="text-md font-semibold text-gray-800">Data Cleansing & ML Prep</h3>
+              <h3 className="text-md font-semibold text-gray-800">Data Cleansing</h3>
               <p className="text-sm text-gray-600 mb-4">
-                Remove duplicates, handle outliers, and prepare data for machine learning analysis.
+                Remove duplicates and handle outliers in your GIS data.
               </p>
               
               <div className="space-y-3">
@@ -547,51 +507,55 @@ export const DataUploadPanel: React.FC = () => {
                     Remove Duplicates
                   </button>
                 </div>
-                
-                <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-purple-800 mb-2">ML Preparation</h4>
-                  <p className="text-xs text-purple-700">Normalize data and prepare features for analysis</p>
-                  <button className="mt-2 bg-purple-500 text-white px-3 py-1 rounded text-xs hover:bg-purple-600">
-                    Prepare for ML
-                  </button>
-                </div>
               </div>
             </div>
           )}
 
           {activeTab === 'plot' && (
             <div className="space-y-4">
-              <h3 className="text-md font-semibold text-gray-800">Plot & Visualize</h3>
+              <h3 className="text-md font-semibold text-gray-800">ML Feature Engineering</h3>
               <p className="text-sm text-gray-600 mb-4">
-                Visualize your GIS data on interactive maps and create analysis plots.
+                Generate features for wind farm site suitability ML model training.
               </p>
               
               <div className="space-y-3">
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-green-800 mb-2">Map Visualization</h4>
-                  <p className="text-xs text-green-700">Display all layers on the interactive map</p>
-                  <button 
-                    onClick={handlePlotAll}
-                    disabled={uploadedFiles.length === 0}
-                    className="mt-2 bg-green-500 text-white px-3 py-1 rounded text-xs hover:bg-green-600 disabled:bg-gray-300"
-                  >
-                    Plot on Map
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                  <h4 className="text-sm font-medium text-blue-800 mb-1">Proximity Analysis</h4>
+                  <p className="text-xs text-blue-700 mb-2">Calculate distances to constraint areas, settlements, and water bodies</p>
+                  <button className="bg-blue-500 text-white px-3 py-1 rounded text-xs hover:bg-blue-600">
+                    Calculate Proximities
                   </button>
                 </div>
                 
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-blue-800 mb-2">Statistical Plots</h4>
-                  <p className="text-xs text-blue-700">Generate charts and statistical visualizations</p>
-                  <button className="mt-2 bg-blue-500 text-white px-3 py-1 rounded text-xs hover:bg-blue-600">
-                    Create Charts
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                  <h4 className="text-sm font-medium text-green-800 mb-1">Wind Resource Scoring</h4>
+                  <p className="text-xs text-green-700 mb-2">Score sites based on wind speed, direction consistency, and turbulence</p>
+                  <button className="bg-green-500 text-white px-3 py-1 rounded text-xs hover:bg-green-600">
+                    Score Wind Resources
                   </button>
                 </div>
                 
-                <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-indigo-800 mb-2">Export Results</h4>
-                  <p className="text-xs text-indigo-700">Export processed data and visualizations</p>
-                  <button className="mt-2 bg-indigo-500 text-white px-3 py-1 rounded text-xs hover:bg-indigo-600">
-                    Export Data
+                <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                  <h4 className="text-sm font-medium text-purple-800 mb-1">Terrain Features</h4>
+                  <p className="text-xs text-purple-700 mb-2">Extract slope, elevation, aspect, and roughness features</p>
+                  <button className="bg-purple-500 text-white px-3 py-1 rounded text-xs hover:bg-purple-600">
+                    Extract Terrain
+                  </button>
+                </div>
+                
+                <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
+                  <h4 className="text-sm font-medium text-orange-800 mb-1">Constraint Scoring</h4>
+                  <p className="text-xs text-orange-700 mb-2">Score environmental and regulatory constraints for each site</p>
+                  <button className="bg-orange-500 text-white px-3 py-1 rounded text-xs hover:bg-orange-600">
+                    Score Constraints
+                  </button>
+                </div>
+                
+                <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                  <h4 className="text-sm font-medium text-indigo-800 mb-1">Generate Training Data</h4>
+                  <p className="text-xs text-indigo-700 mb-2">Create X (features) and y (suitability scores) for ML model</p>
+                  <button className="bg-indigo-500 text-white px-3 py-1 rounded text-xs hover:bg-indigo-600">
+                    Export Training Set
                   </button>
                 </div>
               </div>
@@ -602,37 +566,61 @@ export const DataUploadPanel: React.FC = () => {
 
 
 
-      {/* Clean Files List */}
-      <div className="bg-white border border-gray-200 rounded-lg p-4">
-        <h3 className="text-md font-semibold text-gray-800 mb-3 flex items-center">
-          Your Files ({uploadedFiles.length})
-        </h3>
+      {/* Compact Files List */}
+      <div className="bg-white border border-gray-200 rounded-lg p-3">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-sm font-medium text-gray-800">
+            Your Files ({uploadedFiles.length}{statistics && statistics.total_files !== uploadedFiles.length ? ` of ${statistics.total_files}` : ''})
+          </h3>
+          {statistics && statistics.total_files !== uploadedFiles.length && (
+            <button 
+              onClick={() => {
+                fetchUploadedFiles();
+                fetchStatistics();
+              }}
+              className="text-xs text-blue-600 hover:text-blue-800 underline"
+            >
+              Refresh
+            </button>
+          )}
+        </div>
+
+
 
         {uploadedFiles.length === 0 ? (
-          <div className="text-center py-6 text-gray-500">
-            <div className="text-2xl mb-2">📄</div>
-            <p className="text-sm">No files yet - upload your first GIS dataset!</p>
+          <div className="text-center py-4 text-gray-500">
+            <div className="text-lg mb-1">📄</div>
+            <p className="text-xs">No files yet</p>
           </div>
         ) : (
-          <div className="space-y-2 max-h-64 overflow-y-auto">
-            {uploadedFiles.map((file) => (
-              <div key={file.file_id} className="border border-gray-100 rounded-lg p-3 hover:bg-gray-50">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center mb-1">
-                      <span className="text-sm mr-2">{getCategoryIcon(file.category)}</span>
-                      <h4 className="font-medium text-gray-900 text-sm truncate">{file.original_filename}</h4>
-                    </div>
-                    
-                    <div className="flex items-center space-x-3 text-xs text-gray-500">
-                      <span className="bg-gray-100 px-2 py-1 rounded text-xs">{getCategoryName(file.category)}</span>
-                      <span>{file.file_size_mb}MB</span>
-                      <span>{new Date(file.uploaded_at).toLocaleDateString()}</span>
+          <div className="space-y-1 max-h-48 overflow-y-auto">
+            {uploadedFiles.map((file, index) => {
+              // Try multiple possible filename fields
+              const displayName = file.original_filename || 
+                                file.safe_filename || 
+                                file.filename || 
+                                file.name || 
+                                `File ${index + 1}`;
+              
+              return (
+                <div key={file.file_id} className="flex items-center py-2 px-3 hover:bg-gray-50 rounded-lg text-xs border border-gray-200 mb-1">
+                  <div className="flex-1 min-w-0 mr-3">
+                    <div className="font-semibold text-gray-900 text-sm truncate" title={displayName}>
+                      {displayName}
                     </div>
                   </div>
-                </div>
+                <span className={`px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap mr-2 flex-shrink-0 border ${getCategoryColor(file.category)}`}>
+                  {getCategoryName(file.category)}
+                </span>
+                <span className="text-xs text-gray-500 mr-2 flex-shrink-0 min-w-[40px] text-right">
+                  {file.file_size_mb}MB
+                </span>
+                <span className="text-xs text-gray-500 flex-shrink-0 min-w-[70px] text-right">
+                  {new Date(file.uploaded_at).toLocaleDateString('en-GB')}
+                </span>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

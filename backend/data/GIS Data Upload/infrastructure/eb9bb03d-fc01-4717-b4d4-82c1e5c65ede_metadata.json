@@ -1,0 +1,18 @@
+{
+  "file_id": "eb9bb03d-fc01-4717-b4d4-82c1e5c65ede",
+  "original_filename": "ROAD.dbf",
+  "safe_filename": "eb9bb03d-fc01-4717-b4d4-82c1e5c65ede_ROAD.dbf",
+  "category": "infrastructure",
+  "description": "",
+  "tags": [],
+  "file_size": 63529180,
+  "file_type": ".dbf",
+  "mime_type": null,
+  "uploaded_by": "db7db5f0-cef9-4bbf-a1d9-bdf58ef33b92",
+  "uploaded_at": "2025-10-27T23:13:28.842310",
+  "file_path": "data\\GIS Data Upload\\infrastructure\\eb9bb03d-fc01-4717-b4d4-82c1e5c65ede_ROAD.dbf",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false,
+  "replaced_existing": false
+}

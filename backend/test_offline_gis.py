@@ -34,18 +34,24 @@ def test_offline_gis():
     # Test specific layer GeoJSON
     print(f"\n🗺️ Testing GeoJSON conversion...")
     if layers:
-        test_layer = layers[0]
-        print(f"Testing layer: {test_layer['name']}")
+        # Find a vector layer to test
+        test_layer = None
+        for layer in layers:
+            if layer['type'] == 'vector':
+                test_layer = layer
+                break
         
-        if test_layer['type'] == 'vector':
-            geojson = offline_gis_service.get_layer_geojson(test_layer['id'], layers)
+        if test_layer:
+            print(f"Testing layer: {test_layer['name']} (ID: {test_layer['id']})")
+            
+            geojson = offline_gis_service.get_layer_geojson(test_layer['id'])
             if geojson:
                 features_count = len(geojson.get('features', []))
                 print(f"✅ Successfully converted to GeoJSON: {features_count} features")
             else:
                 print("❌ Failed to convert to GeoJSON")
         else:
-            print("⏭️ Skipping raster layer for GeoJSON test")
+            print("⏭️ No vector layers found for testing")
     
     print(f"\n🎉 Test completed!")
 

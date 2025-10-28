@@ -134,6 +134,32 @@ interface UploadedFile {
 type DataCategory = 'environmental' | 'operational' | 'public_infra' | 'grid_infra' | 'wind_resource';
 ```
 
+#### 4. Site Planning Interface
+```typescript
+interface TurbineSpec {
+  id: string;
+  rotorDiameter: number; // 160m, 130m, 100m
+  costPerTurbine: number; // £2.5M, £1.6M, £1M
+  label: string;
+}
+
+interface SiteRecommendation {
+  id: string;
+  coordinates: [number, number];
+  suitabilityScore: number;
+  windSpeed: number;
+  maxTurbines: number;
+  energyYield: number; // Calculated using formula
+  totalCost: number;
+  isInRedZone: boolean;
+}
+
+interface PlanningFilters {
+  district: string; // Scotland districts (currently Northern Scotland data available)
+  selectedTurbine: TurbineSpec;
+}
+```
+
 ### Backend Services
 
 #### 1. Data Processing Pipeline
@@ -166,6 +192,23 @@ class GISAnalyzer:
     def calculate_turbine_layout(self, site_polygon: Polygon, turbine_specs: TurbineSpecs) -> TurbineLayout
     def filter_by_constraints(self, sites: gpd.GeoDataFrame, constraints: FilterCriteria) -> gpd.GeoDataFrame
     def calculate_proximity_metrics(self, sites: gpd.GeoDataFrame, reference_layers: List[gpd.GeoDataFrame]) -> gpd.GeoDataFrame
+    def exclude_red_zones(self, sites: gpd.GeoDataFrame, red_zones: gpd.GeoDataFrame) -> gpd.GeoDataFrame
+    def filter_by_wind_speed(self, sites: gpd.GeoDataFrame, min_wind_speed: float = 7.0) -> gpd.GeoDataFrame
+
+#### 4. Site Planning Service
+```python
+class SitePlanningService:
+    def get_top_sites(self, district: str, turbine_spec: dict, limit: int = 3) -> List[SiteRecommendation]
+    def calculate_energy_yield(self, wind_speed: float, rotor_diameter: float, num_turbines: int) -> float
+    def calculate_max_turbines(self, site_area: float, rotor_diameter: float) -> int
+    def get_available_districts(self) -> List[str]  # Currently returns Northern Scotland districts
+    
+    @staticmethod
+    def energy_yield_formula(wind_speed: float, rotor_diameter: float, num_turbines: int, air_density: float = 1.225) -> float:
+        """
+        Energy [KWh] = 0.6 * ½ * ρ * (3.14 * 0.25 * D²) * v³ * 8760 * no.turbines * (1/1000000)
+        """
+        return 0.6 * 0.5 * air_density * (3.14 * 0.25 * rotor_diameter**2) * wind_speed**3 * 8760 * num_turbines * (1/1000000)
 ```
 
 ## Data Models

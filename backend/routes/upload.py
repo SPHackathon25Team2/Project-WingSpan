@@ -211,3 +211,18 @@ def get_categories():
         
     except Exception as e:
         return jsonify({'error': f'Categories error: {str(e)}'}), 500
+
+@upload_bp.route('/repair-metadata', methods=['POST'])
+@token_required
+def repair_metadata():
+    """Repair missing original_filename fields in metadata files"""
+    try:
+        result = file_service.repair_metadata_filenames()
+        
+        return jsonify({
+            'success': True,
+            'result': result
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': f'Repair error: {str(e)}'}), 500

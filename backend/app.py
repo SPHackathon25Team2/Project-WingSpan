@@ -6,6 +6,7 @@ from routes.auth import auth_bp
 from routes.upload import upload_bp
 from routes.gis import gis_bp
 from routes.offline_gis import offline_gis_bp
+from routes.boundaries import boundaries_bp
 
 def create_app():
     app = Flask(__name__)
@@ -26,6 +27,7 @@ def create_app():
     app.register_blueprint(upload_bp)
     app.register_blueprint(gis_bp)
     app.register_blueprint(offline_gis_bp)
+    app.register_blueprint(boundaries_bp, url_prefix='/api/boundaries')
     
     # Basic health check route
     @app.route('/api/health')

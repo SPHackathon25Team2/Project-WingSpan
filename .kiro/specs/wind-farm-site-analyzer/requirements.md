@@ -16,6 +16,9 @@ The Wind Farm Site Analyzer is an AI-powered platform that enables wind farm ana
 - **SHAP_Files**: Shapefile format containing geospatial vector data for mapping and analysis
 - **ML_Model**: Machine learning algorithm that processes filtered data to generate site suitability scores
 - **Turbine_Layout_Calculator**: Algorithm that determines optimal turbine placement and quantity for selected sites
+- **Red_Zones**: Restricted or prohibited areas where wind farm development is not permitted, displayed as red areas on the GIS_Dashboard
+- **Energy_Yield_Formula**: Mathematical calculation for potential energy output: Energy [KWh] = 0.6 * ½ * ρ * (3.14 * 0.25 * D²) * v³ * 8760 * no.turbines * (1/1000000)
+- **Scotland_Districts**: Geographic regions within Scotland available for district-level filtering and analysis, with current data coverage limited to Northern Scotland districts
 
 ## Requirements
 
@@ -78,17 +81,29 @@ The Wind Farm Site Analyzer is an AI-powered platform that enables wind farm ana
 
 ### Requirement 6
 
-**User Story:** As a wind farm engineer, I want to drill down into specific districts and calculate turbine layouts, so that I can evaluate the development potential and economics of selected sites.
+**User Story:** As a wind farm engineer, I want to access a site planning interface with district filtering and turbine selection, so that I can identify optimal development sites with accurate yield and cost calculations.
 
 #### Acceptance Criteria
 
-1. WHEN a user selects a specific district or parish area, THE Wind_Farm_Analyzer SHALL provide detailed site analysis for that region
-2. THE Wind_Farm_Analyzer SHALL calculate the optimal number of turbines based on available land area and selected turbine specifications
-3. THE Wind_Farm_Analyzer SHALL provide turbine size options through dropdown selection interface
-4. THE Wind_Farm_Analyzer SHALL present the top 3 site recommendations with associated cost and yield projections
-5. WHEN planning phase is completed, THE Wind_Farm_Analyzer SHALL activate an AI chat agent for documentation generation
+1. WHEN a user clicks the site planning tab, THE Wind_Farm_Analyzer SHALL display filtering options including district selection for Scotland with currently available data limited to Northern Scotland districts
+2. THE Wind_Farm_Analyzer SHALL provide turbine size selection with three options: 160m rotor diameter at £2.5 million per turbine, 130m rotor diameter at £1.6 million per turbine, and 100m rotor diameter at £1 million per turbine
+3. WHEN filters are applied, THE Wind_Farm_Analyzer SHALL display the top 3 sites with highest Site_Suitability_Score from the ML_Model as location markers on the GIS plot
+4. THE Wind_Farm_Analyzer SHALL exclude all sites located in red zones or restricted areas from recommendations
+5. THE Wind_Farm_Analyzer SHALL only recommend sites with wind speeds greater than 7 meters per second based on underlying data analysis
 
 ### Requirement 7
+
+**User Story:** As a wind farm analyst, I want to view detailed site information on hover or click, so that I can evaluate energy yield potential and project economics for recommended sites.
+
+#### Acceptance Criteria
+
+1. WHEN a user hovers over or clicks a site marker, THE Wind_Farm_Analyzer SHALL display energy yield calculations using the formula: Energy [KWh] = 0.6 * ½ * ρ * (3.14 * 0.25 * D²) * v³ * 8760 * no.turbines * (1/1000000)
+2. THE Wind_Farm_Analyzer SHALL show the maximum number of turbines that can be accommodated at each site based on available land area and turbine spacing requirements
+3. THE Wind_Farm_Analyzer SHALL calculate and display the total project cost based on selected turbine specifications and quantity
+4. THE Wind_Farm_Analyzer SHALL present wind speed data for each recommended site to validate the >7m/s requirement
+5. THE Wind_Farm_Analyzer SHALL ensure all displayed sites are outside red zones and restricted development areas
+
+### Requirement 8
 
 **User Story:** As a wind farm manager, I want to generate comprehensive reports for potential sites, so that I can present data-driven recommendations to stakeholders and regulatory bodies.
 
@@ -98,4 +113,4 @@ The Wind Farm Site Analyzer is an AI-powered platform that enables wind farm ana
 2. THE Wind_Farm_Analyzer SHALL include GIS plot images of selected districts with highlighted suitable areas in generated reports
 3. THE Wind_Farm_Analyzer SHALL incorporate regulatory information and cost structure analysis in report generation
 4. THE Wind_Farm_Analyzer SHALL store generated reports in a dedicated reports section for future access
-5. THE Wind_Farm_Analyzer SHALL explain constraint avoidance strategies and site selection rationale in generated reports
+5. THE Wind_Farm_Analyzer SHALL explain constraint avoidance strategies and red zone exclusion rationale in generated reports

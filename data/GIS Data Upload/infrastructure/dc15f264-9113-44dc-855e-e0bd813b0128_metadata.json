@@ -1,0 +1,18 @@
+{
+  "file_id": "dc15f264-9113-44dc-855e-e0bd813b0128",
+  "original_filename": "ROAD.shp",
+  "safe_filename": "dc15f264-9113-44dc-855e-e0bd813b0128_ROAD.shp",
+  "category": "infrastructure",
+  "description": "",
+  "tags": [],
+  "file_size": 7901124,
+  "file_type": ".shp",
+  "mime_type": null,
+  "uploaded_by": "db7db5f0-cef9-4bbf-a1d9-bdf58ef33b92",
+  "uploaded_at": "2025-10-27T22:41:39.950187",
+  "file_path": "..\\data\\GIS Data Upload\\infrastructure\\dc15f264-9113-44dc-855e-e0bd813b0128_ROAD.shp",
+  "status": "uploaded",
+  "processed": false,
+  "plot_ready": false,
+  "replaced_existing": true
+}
